@@ -76,13 +76,15 @@ function Skills() {
     "Front-end": ["HTML5", "CSS3", "React", "Tailwind CSS"],
     "Back-end / Web Dev": ["Flask", "Django", "Node.js", "Express", "REST APIs"],
     "Machine Learning": [
-      "Applied Machine Learning",
-      "Data Preprocessing",
+      "Scikit-learn",
+      "XGBoost",
+      "GNN(Graph Neural Networks)",
       "Feature Engineering",
+      "Deep Learning",
       "Exploratory Data Analysis (EDA)",
       "Model Evaluation",
     ],
-    Tools: ["Git", "GitHub", "Nginx"],
+    Tools : ["Git", "GitHub", "Nginx"],
     Soft: ["Leadership", "Communication", "Collaboration", "Organization & Planning"],
   };
 
