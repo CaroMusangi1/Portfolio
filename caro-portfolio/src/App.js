@@ -44,7 +44,7 @@ function Hero() {
           </h1>
 
           <p className="mt-4 text-gray-700 leading-relaxed max-w-2xl">
-            Backend & Full-Stack Developer based in Nairobi with a strong foundation in Mathematics and Computer Science from Jomo Kenyatta University of Agriculture and Technology. I specialize in building scalable web applications and intelligent systems, with experience integrating machine learning components into real-world software solutions such as fraud detection and authentication systems. I focus on designing efficient, reliable, and data-driven applications that solve practical problems.
+            Full-Stack Developer based in Nairobi with a strong foundation in Mathematics and Computer Science from Jomo Kenyatta University of Agriculture and Technology. I specialize in building scalable web applications and intelligent systems, with experience integrating machine learning components into real-world software solutions such as fraud detection and authentication systems. I focus on designing efficient, reliable, and data-driven applications that solve practical problems.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-4 justify-center md:justify-start">
