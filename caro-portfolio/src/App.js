@@ -126,12 +126,7 @@ function Skills() {
       "Vite",
     ],
 
-    "Professional Skills": [
-      "Leadership",
-      "Communication",
-      "Team Collaboration",
-    ],
-  };
+    };
 
   return (
     <section id="skills" className="px-6 py-20 bg-white">
@@ -189,7 +184,7 @@ function Skills() {
 function ProjectCard({ title, description, tech, links, github, live }) {
   const websiteLabels = [
     "Sahelion Africa Group",
-    "Peter Omsanii",
+    "Petero Msanii",
   ];
 
   return (
