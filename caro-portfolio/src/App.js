@@ -44,7 +44,14 @@ function Hero() {
           </h1>
 
           <p className="mt-4 text-gray-700 leading-relaxed max-w-2xl">
-            Full-Stack Developer based in Nairobi with a strong foundation in Mathematics and Computer Science from Jomo Kenyatta University of Agriculture and Technology. I specialize in building scalable web applications and intelligent systems, with experience integrating machine learning components into real-world software solutions such as fraud detection and authentication systems. I focus on designing efficient, reliable, and data-driven applications that solve practical problems.
+            Full-Stack Developer based in Nairobi with a strong foundation
+            in Mathematics and Computer Science from Jomo Kenyatta University
+            of Agriculture and Technology. I specialize in building scalable
+            web applications and intelligent systems, with experience
+            integrating machine learning components into real-world software
+            solutions such as fraud detection and authentication systems.
+            I focus on designing efficient, reliable, and data-driven
+            applications that solve practical problems.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-4 justify-center md:justify-start">
@@ -70,7 +77,6 @@ function Hero() {
 }
 
 // ===== Skills =====
-
 function Skills() {
   const skills = {
     "Programming Languages": [
@@ -124,14 +130,13 @@ function Skills() {
       "Leadership",
       "Communication",
       "Team Collaboration",
-          ],
+    ],
   };
 
   return (
     <section id="skills" className="px-6 py-20 bg-white">
       <div className="max-w-6xl mx-auto">
 
-        {/* Section Heading */}
         <div className="text-center mb-12">
           <p className="text-teal-600 font-semibold text-sm uppercase tracking-widest mb-3">
             What I Work With
@@ -147,7 +152,6 @@ function Skills() {
           </p>
         </div>
 
-        {/* Skills Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {Object.entries(skills).map(([category, list]) => (
             <div
@@ -181,6 +185,80 @@ function Skills() {
   );
 }
 
+// ===== Project Card =====
+function ProjectCard({ title, description, tech, links, github, live }) {
+  const websiteLabels = [
+    "Sahelion Africa Group",
+    "Peter Omsanii",
+  ];
+
+  return (
+    <div className="bg-white border border-gray-200 p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+
+      <h3 className="text-xl font-bold text-gray-900 mb-3">
+        {title}
+      </h3>
+
+      <p className="text-gray-600 text-sm leading-relaxed mb-5">
+        {description}
+      </p>
+
+      <div className="flex flex-wrap gap-2 mb-6">
+        {tech.map((item) => (
+          <span
+            key={item}
+            className="px-3 py-1 text-xs font-medium text-teal-800 bg-teal-50 rounded-full"
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-auto flex flex-wrap gap-3">
+
+        {/* Dashboard and other project links */}
+        {links?.map((link) => (
+          <a
+            key={link.url}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-teal-700 hover:text-teal-900 underline"
+          >
+            {link.label}
+          </a>
+        ))}
+
+        {/* Multiple live websites */}
+        {live?.map((url, index) => (
+          <a
+            key={url}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-teal-700 hover:text-teal-900 underline"
+          >
+            {websiteLabels[index] || `View Website ${index + 1}`}
+          </a>
+        ))}
+
+        {/* GitHub repository */}
+        {github && (
+          <a
+            href={github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-teal-700 hover:text-teal-900 underline"
+          >
+            GitHub Repository
+          </a>
+        )}
+
+      </div>
+    </div>
+  );
+}
+
 // ===== Projects =====
 function Projects() {
   const projectList = [
@@ -200,6 +278,7 @@ function Projects() {
         },
       ],
     },
+
     {
       title: "Biometric Mobile Attendance & Session Control System",
       description:
@@ -208,22 +287,25 @@ function Projects() {
       github:
         "https://github.com/CaroMusangi1/student-attendance-app.git",
     },
-   {
-  title: "Professional Websites",
-  description:
-    "Responsive React-based corporate websites featuring modern UI, interactive components, animations, and structured presentation of business services and company information.",
-  tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
-  live: [
-    "https://sahelionafricagroup.org/",
-    "https://peteromsanii.vercel.app/"
-  ],
-},
+
+    {
+      title: "Professional Websites",
+      description:
+        "Responsive React-based corporate websites featuring modern UI, interactive components, animations, and structured presentation of business services and company information.",
+      tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
+      live: [
+        "https://sahelionafricagroup.org/",
+        "https://peteromsanii.vercel.app/",
+      ],
+    },
   ];
 
   return (
     <section id="projects" className="px-6 py-16 bg-gray-50">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-center">💻 Projects</h2>
+        <h2 className="text-3xl font-bold text-center">
+          💻 Projects
+        </h2>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projectList.map((project) => (
@@ -247,7 +329,7 @@ function Projects() {
   );
 }
 
-// ===== Certifications (UNCHANGED) =====
+// ===== Certifications =====
 function Certifications() {
   const certifications = [
     "Aspire leaders Programe - Aspire Institute (Nov–Dec 2026)",
@@ -292,6 +374,7 @@ function Experience() {
         "Supported LAN/WiFi infrastructure and ICT operations",
       ],
     },
+
     {
       role: "Machine Learning Intern",
       company: "Intern Intelligence Program",
@@ -307,12 +390,20 @@ function Experience() {
   return (
     <section id="experience" className="px-6 py-16 bg-gray-50">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-10">🏆 Experience</h2>
+        <h2 className="text-3xl font-bold text-center mb-10">
+          🏆 Experience
+        </h2>
 
         <div className="mt-10 space-y-8">
           {experiences.map((exp) => (
-            <div key={exp.role} className="bg-white p-6 rounded-xl shadow-sm">
-              <h3 className="font-semibold text-lg">{exp.role}</h3>
+            <div
+              key={exp.role}
+              className="bg-white p-6 rounded-xl shadow-sm"
+            >
+              <h3 className="font-semibold text-lg">
+                {exp.role}
+              </h3>
+
               <p className="text-sm text-gray-500">
                 {exp.company} • {exp.duration}
               </p>
@@ -335,13 +426,54 @@ function Contact() {
   return (
     <section id="contact" className="px-6 py-16 bg-white">
       <div className="max-w-6xl mx-auto text-center">
-        <h2 className="text-3xl font-bold">📞 Contact</h2>
-        <p className="mt-4 text-gray-700">I’m open to backend and full-stack opportunities, collaborations, and innovative projects.</p>
+        <h2 className="text-3xl font-bold">
+          📞 Contact
+        </h2>
+
+        <p className="mt-4 text-gray-700">
+          I’m open to backend and full-stack opportunities,
+          collaborations, and innovative projects.
+        </p>
+
         <div className="mt-6 space-y-2 text-gray-700 text-sm">
-          <p>Email: <a href="mailto:kitongacarol8@gmail.com" className="text-teal-700 underline">kitongacarol8@gmail.com</a></p>
-          <p>Phone: <a href="tel:+254743356654" className="underline">+254 743 356654</a></p>
-          <p>GitHub: <a href="https://github.com/CaroMusangi1" target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">https://github.com/CaroMusangi1</a></p>
-          <p>LinkedIn: <a href="https://www.linkedin.com/in/caro-kitonga-36bb27280?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">LinkedIn Profile</a></p>
+          <p>
+            Email:{" "}
+            <a href="mailto:kitongacarol8@gmail.com" className="text-teal-700 underline">
+              kitongacarol8@gmail.com
+            </a>
+          </p>
+
+          <p>
+            Phone:{" "}
+            <a href="tel:+254743356654" className="underline">
+              +254 743 356654
+            </a>
+          </p>
+
+          <p>
+            GitHub:{" "}
+            <a
+              href="https://github.com/CaroMusangi1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-700 underline"
+            >
+              GitHub Profile
+            </a>
+          </p>
+
+          <p>
+            LinkedIn:{" "}
+            <a
+              href="https://www.linkedin.com/in/caro-kitonga-36bb27280?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-700 underline"
+            >
+              LinkedIn Profile
+            </a>
+          </p>
+
           <p>Location: Nairobi, Kenya</p>
         </div>
       </div>
@@ -362,7 +494,7 @@ export default function App() {
       <Contact />
 
       <footer className="text-center text-sm text-gray-500 py-8 border-t">
-        © {new Date().getFullYear()} Caro Kitonga Kitonga
+        © {new Date().getFullYear()} Caro Kitonga
       </footer>
     </div>
   );
