@@ -56,7 +56,7 @@ function Hero() {
             </a>
 
             <a
-              href="/Caro_Kitonga_CV.docx"
+              href="/Caro_Kitonga_CV.pdf"
               download
               className="px-5 py-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition"
             >
@@ -70,107 +70,114 @@ function Hero() {
 }
 
 // ===== Skills =====
+
 function Skills() {
   const skills = {
-    Programming: ["Python", "JavaScript", "C"],
-    "Front-end": ["HTML5", "CSS3", "React", "Tailwind CSS"],
-    "Back-end / Web Dev": ["Flask", "Django", "Node.js", "Express", "REST APIs"],
-    "Machine Learning": [
+    "Programming Languages": [
+      "Python",
+      "JavaScript",
+      "C",
+    ],
+
+    "Frontend Development": [
+      "HTML5",
+      "CSS3",
+      "React",
+      "Tailwind CSS",
+    ],
+
+    "Backend Development": [
+      "Node.js",
+      "Express.js",
+      "Flask",
+      "Django",
+      "FastAPI",
+      "RESTful APIs",
+    ],
+
+    "Databases": [
+      "PostgreSQL",
+      "MySQL",
+      "Neo4j",
+    ],
+
+    "Data Science & Machine Learning": [
+      "Pandas",
+      "NumPy",
       "Scikit-learn",
       "XGBoost",
-      "GNN(Graph Neural Networks)",
-      "Feature Engineering",
+      "Graph Neural Networks (GNNs)",
       "Deep Learning",
-      "Exploratory Data Analysis (EDA)",
+      "Exploratory Data Analysis",
+      "Feature Engineering",
       "Model Evaluation",
     ],
-    Tools : ["Git", "GitHub", "Nginx"],
-    Soft: ["Leadership", "Communication", "Collaboration", "Organization & Planning"],
+
+    "Tools & Infrastructure": [
+      "Git",
+      "GitHub",
+      "Nginx",
+      "Vite",
+    ],
+
+    "Professional Skills": [
+      "Leadership",
+      "Communication",
+      "Team Collaboration",
+          ],
   };
 
   return (
-    <section id="skills" className="px-6 py-16 bg-white">
+    <section id="skills" className="px-6 py-20 bg-white">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-10">🛠️ Skills</h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        {/* Section Heading */}
+        <div className="text-center mb-12">
+          <p className="text-teal-600 font-semibold text-sm uppercase tracking-widest mb-3">
+            What I Work With
+          </p>
+
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+            Technical Skills
+          </h2>
+
+          <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+            Technologies, frameworks, and tools I use to build
+            software applications and develop data-driven solutions.
+          </p>
+        </div>
+
+        {/* Skills Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {Object.entries(skills).map(([category, list]) => (
             <div
               key={category}
-              className="bg-teal-50 border border-teal-200 p-6 rounded-2xl shadow-md hover:shadow-xl transition"
+              className="bg-gray-50 border border-gray-200 p-6 rounded-xl
+              hover:border-teal-400 hover:shadow-lg
+              transition-all duration-300"
             >
-              <h3 className="font-semibold text-lg mb-4 text-teal-700">
+              <h3 className="font-semibold text-lg mb-5 text-gray-900">
                 {category}
               </h3>
 
-              <ul className="space-y-2 text-gray-700 text-sm">
+              <div className="flex flex-wrap gap-2">
                 {list.map((skill) => (
-                  <li key={skill}>• {skill}</li>
+                  <span
+                    key={skill}
+                    className="px-3 py-2 text-sm font-medium
+                    text-teal-800 bg-teal-50 border border-teal-100
+                    rounded-lg hover:bg-teal-100 transition-colors"
+                  >
+                    {skill}
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
-  );
-}
-
-// ===== Project Card =====
-function ProjectCard({ title, description, tech, github, live, links }) {
-  return (
-    <div className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition">
-      <h3 className="text-lg font-semibold">{title}</h3>
-
-      <p className="mt-3 text-gray-700 text-sm leading-relaxed">
-        {description}
-      </p>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {tech.map((item) => (
-          <span key={item} className="text-xs bg-gray-100 px-3 py-1 rounded-full">
-            {item}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-3">
-        {github && (
-          <a
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-teal-700 text-sm font-medium hover:underline"
-          >
-            View Code →
-          </a>
-        )}
-
-        {live && (
-          <a
-            href={live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-teal-700 text-sm font-medium hover:underline"
-          >
-            Live Demo →
-          </a>
-        )}
-
-        {links &&
-          links.map((link) => (
-            <a
-              key={link.label}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-teal-700 text-sm font-medium hover:underline"
-            >
-              {link.label} →
-            </a>
-          ))}
-      </div>
-    </div>
   );
 }
 
@@ -201,13 +208,16 @@ function Projects() {
       github:
         "https://github.com/CaroMusangi1/student-attendance-app.git",
     },
-    {
-      title: "Professional Website – Petero Msanii Portfolio",
-      description:
-        "Responsive React-based portfolio website featuring booking system, media showcase, animations, and modern UI for a professional entertainment brand.",
-      tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
-      live: "https://peteromsanii.vercel.app/",
-    },
+   {
+  title: "Professional Websites",
+  description:
+    "Responsive React-based corporate websites featuring modern UI, interactive components, animations, and structured presentation of business services and company information.",
+  tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
+  live: [
+    "https://sahelionafricagroup.org/",
+    "https://peteromsanii.vercel.app/"
+  ],
+},
   ];
 
   return (
@@ -240,6 +250,7 @@ function Projects() {
 // ===== Certifications (UNCHANGED) =====
 function Certifications() {
   const certifications = [
+    "Aspire leaders Programe - Aspire Institute (Nov–Dec 2026)",
     "Artificial Intelligence Fundamentals – IBM SkillsBuild (Apr–May 2025)",
     "Beyond Success Leadership and Personal Growth Program - Beyond Success (Jan–Mar 2025)",
     "Software Engineering (Back-end) – ALX / Holberton Inc. (Aug 2023 – Nov 2024)",
